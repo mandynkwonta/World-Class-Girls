@@ -101,7 +101,7 @@
           <!-- Vice-President -->
           <article class="leader-card">
             <div class="leader-photo-wrap">
-              <img src="images/leader-vp.jpg" alt="Anitche Grace — Vice-President" />
+              <img src="images/vc.jpg" alt="Anitche Grace — Vice-President" />
             </div>
             <div class="leader-info">
               <span class="leader-role">Vice-President</span>
@@ -208,6 +208,62 @@
       </div>
     </div>
   </footer>
+<!-- FULL PICTURE LIGHTBOX MODAL -->
+  <div id="leader-modal" class="leader-modal" aria-hidden="true" role="dialog">
+    <div class="leader-modal-content">
+      <button type="button" id="leader-modal-close" class="leader-modal-close" aria-label="Close full image">&times;</button>
+      <img id="leader-modal-img" src="" alt="" />
+      <div class="leader-modal-caption">
+        <span id="leader-modal-role"></span>
+        <h3 id="leader-modal-name"></h3>
+      </div>
+    </div>
+  </div>
 
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("leader-modal");
+      const modalImg = document.getElementById("leader-modal-img");
+      const modalName = document.getElementById("leader-modal-name");
+      const modalRole = document.getElementById("leader-modal-role");
+      const closeBtn = document.getElementById("leader-modal-close");
+
+      // Attach click handler to every leader name inside a card containing .leader-photo-wrap
+      document.querySelectorAll(".leader-photo-wrap").forEach((wrap) => {
+        const card = wrap.parentElement;
+        const img = wrap.querySelector("img");
+        const nameEl = card.querySelector("h3, h4, strong");
+        const roleEl = card.querySelector("span, p, .leader-role");
+
+        if (img && nameEl) {
+          nameEl.classList.add("clickable-leader-name");
+          nameEl.title = "Click to view full picture";
+
+          nameEl.addEventListener("click", () => {
+            modalImg.src = img.src;
+            modalImg.alt = img.alt || nameEl.textContent.trim();
+            modalName.textContent = nameEl.textContent.trim();
+            modalRole.textContent = roleEl ? roleEl.textContent.trim() : "";
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+          });
+        }
+      });
+
+      const closeModal = () => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
+      };
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+    });
+  </script>
 </body>
 </html>
