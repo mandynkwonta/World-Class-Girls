@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate | World Class Girls</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <img src="images/LOGO.jpg" alt="World Class Girls Logo" class="logo-img" />
+        <span>World Class Girls</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="mission.html">Our Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get involved.html">Get Involved</a>
+        <a href="donate.html" class="btn-donate active-link">DONATE</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- DONATE SECTION -->
+  <section class="signup-section">
+    <div class="container signup-container">
+      <div class="signup-header">
+        <span class="mission-badge">World Class Girls (www.worldclassgirls.name.ng)</span>
+        <h1>Support World Class Girls</h1>
+        <p>
+          Your contribution helps support programs, mentorship, workshops, and opportunities for
+          girls and young women aged 12–25.
+        </p>
+      </div>
+
+      <div class="signup-card">
+        <!-- ACCOUNT DETAILS BOX -->
+        <div class="form-group">
+          <label for="donation-account-number">Donation Account Number</label>
+          <input
+            type="text"
+            id="donation-account-number"
+            name="accountNumber"
+            value="[ADD ACCOUNT NUMBER HERE]"
+            placeholder="Enter account number"
+          />
+        </div>
+
+        <form id="donate-confirm-form" novalidate style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-name">Your Name (Optional)</label>
+              <input type="text" id="donor-name" name="donorName" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-group">
+              <label for="donor-email">Email Address (Optional)</label>
+              <input type="email" id="donor-email" name="donorEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor-phone">Phone Number (Optional)</label>
+              <input type="tel" id="donor-phone" name="donorPhone" placeholder="+234 800 000 0000" />
+            </div>
+
+            <div class="form-group">
+              <label for="donor-amount">Amount (₦)</label>
+              <input type="number" id="donor-amount" name="amount" min="100" placeholder="e.g. 5000" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-pill-solid signup-submit">I Have Made a Transfer</button>
+
+          <div id="donate-feedback" class="signup-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="back-row">
+        <a href="index.html" class="btn-pill-outline">← Back to Homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>World Class Girls (www.worldclassgirls.name.ng)</strong>
+        <p>Email: worldclassgirls25@gmail.com </p>
+           <p>  Phone: +234 803 601 1850</p>
+      </div>
+      <div class="footer-links">
+        <a href="mission.html">Our Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html">Get Involved</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("donate-confirm-form");
+      const feedback = document.getElementById("donate-feedback");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const acct = document.getElementById("donation-account-number").value.trim();
+        const name = document.getElementById("donor-name").value.trim() || "Supporter";
+        const amount = document.getElementById("donor-amount").value.trim();
+
+        if (!acct || acct === "[ADD ACCOUNT NUMBER HERE]") {
+          feedback.className = "signup-feedback error";
+          feedback.textContent = "Please enter the donation account number before submitting.";
+          return;
+        }
+
+        feedback.className = "signup-feedback success";
+        feedback.textContent = amount
+          ? `Thank you, ${name}! Transfer note recorded for account ${acct} (₦${amount}).`
+          : `Thank you, ${name}! Transfer note recorded for account ${acct}.`;
+        form.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>

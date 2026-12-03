@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Involved | World Class Girls</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">
+        <img src="images/LOGO.jpg" alt="World Class Girls Logo" class="logo-img" />
+        <span>World Class Girls</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="mission.html">Our Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html" class="active-link">Get Involved</a>
+        <a href="index.html#get-involved" class="btn-donate">DONATE</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- GET INVOLVED SIGN-UP SECTION -->
+  <section class="signup-section">
+    <div class="container signup-container">
+      <div class="signup-header">
+        <span class="mission-badge">World Class Girls (www.worldclassgirls.name.ng)</span>
+        <h1>Get Involved</h1>
+        <p>
+          Partner with us, volunteer as a mentor or speaker, or support initiatives that empower
+          young girls and women.
+        </p>
+      </div>
+
+      <form id="get-involved-form" class="signup-card" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gi-name">Full Name *</label>
+            <input type="text" id="gi-name" name="fullName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gi-email">Email Address *</label>
+            <input type="email" id="gi-email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gi-phone">Phone Number (WhatsApp preferred) *</label>
+            <input type="tel" id="gi-phone" name="phone" placeholder="+234 800 000 0000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gi-org">Organization / School / State *</label>
+            <input type="text" id="gi-org" name="organization" placeholder="e.g. Enugu, UNN, or organization name" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gi-role">How Would You Like to Get Involved? *</label>
+          <select id="gi-role" name="involvementType" required>
+            <option value="" disabled selected>Choose an option...</option>
+            <option value="Partnership & Collaboration">Partnership &amp; Institutional Collaboration</option>
+            <option value="Mentorship & Speaking">Mentorship, Workshop Hosting &amp; Guest Speaking</option>
+            <option value="Volunteering & Community Support">Volunteering &amp; Community Support</option>
+            <option value="Sponsorship & Resources">Sponsorship, Prizes &amp; Opportunity Sharing</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gi-message">Details or Message (Optional)</label>
+          <textarea id="gi-message" name="message" rows="3" placeholder="Tell us how you'd like to collaborate or support..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-pill-solid signup-submit">Submit Request</button>
+
+        <div id="gi-feedback" class="signup-feedback" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="back-row">
+        <a href="index.html" class="btn-pill-outline">← Back to Homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>World Class Girls (www.worldclassgirls.name.ng)</strong>
+        <p>Email: worldclassgirls25@gmail.com</p>
+             <p>  Phone: +234 803 601 1850</p> 
+      </div>
+      <div class="footer-links">
+        <a href="mission.html">Our Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("get-involved-form");
+      const feedback = document.getElementById("gi-feedback");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("gi-name").value.trim();
+        const email = document.getElementById("gi-email").value.trim();
+        const phone = document.getElementById("gi-phone").value.trim();
+        const org = document.getElementById("gi-org").value.trim();
+        const role = document.getElementById("gi-role").value;
+
+        if (!name || !email || !phone || !org || !role) {
+          feedback.className = "signup-feedback error";
+          feedback.textContent = "Please complete all required fields before submitting.";
+          return;
+        }
+
+        feedback.className = "signup-feedback success";
+        feedback.textContent = `Thank you, ${name}! Your "${role}" submission has been received for ${email} (${phone}).`;
+        form.reset();
+      });
+    });
+  </script>
+
+</body>
+</html>
