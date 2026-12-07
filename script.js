@@ -60,15 +60,3 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === modal) modal.style.display = "none";
   });
 });
-document.addEventListener("DOMContentLoaded", () => {
-  const toggleBtn = document.querySelector(".nav-toggle");
-  const navMenu = document.querySelector("header nav, .site-nav");
-
-  if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("open");
-      toggleBtn.setAttribute("aria-expanded", isOpen);
-      toggleBtn.innerHTML = isOpen ? "&times;" : "&#9776;";
-    });
-  }
-});
