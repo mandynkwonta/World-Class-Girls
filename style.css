@@ -1227,3 +1227,78 @@ body {
     flex-shrink: 0;
   }
 }  
+/* FORCE SINGLE-ROW HEADER ON MOBILE PHONES (LARGER TEXT) */
+@media (max-width: 768px) {
+  header,
+  .site-header,
+  .navbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.55rem;
+    gap: 0.35rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Brand logo + title */
+  header .brand,
+  header .logo,
+  header > a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  header img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  header .brand span,
+  header .logo span,
+  header h1,
+  header > a:first-child {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Navigation links + DONATE button */
+  header nav,
+  header ul,
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.38rem;
+    margin: 0;
+    padding: 0;
+    width: auto;
+  }
+
+  header nav a,
+  header ul li a,
+  .nav-links a {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    padding: 0.25rem 0.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* DONATE button */
+  header .btn-donate,
+  header nav a:last-child,
+  .nav-links a:last-child {
+    font-size: 0.68rem;
+    padding: 0.32rem 0.5rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
